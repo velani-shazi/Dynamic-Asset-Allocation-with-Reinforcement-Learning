@@ -1,0 +1,67 @@
+HOW TO RUN pipeline.py
+======================
+
+SETUP
+  1. Install Python 3 and the libraries:   pip install numpy matplotlib
+  2. Open a terminal in this folder (the one containing pipeline.py) and run the commands below.
+
+NOTE: any command that trains a model saves it to "saved_model" and the results to "outputs".
+To keep the included model untouched, add   --model-dir <new folder>   and   --out-dir <new folder>.
+
+
+1) QUICK DEMO (the command used for the included model, about 1-2 minutes)
+     python pipeline.py --preset quick --max-refits 14 --M 1 --epochs 2
+
+2) SMOKE TEST (checks that everything works, trains only the first 2 yearly refits)
+     python pipeline.py --preset quick
+
+3) FULL RUN (paper settings: 10 models per ensemble, up to 100 epochs, all refits; takes many hours)
+     python pipeline.py --preset full
+   Use more CPU cores to speed it up:
+     python pipeline.py --preset full --workers 4
+
+4) MEDIUM RUN (faster than full, better than the demo)
+     python pipeline.py --preset quick --max-refits 14 --M 3 --epochs 30 --stride 10 --workers 4 --model-dir saved_model_mid --out-dir outputs_mid
+
+5) REUSE A TRAINED MODEL (no training, just redo the backtest and the outputs)
+     python pipeline.py --skip-train
+     python pipeline.py --preset full --skip-train --model-dir saved_model --out-dir outputs
+
+6) CHANGE HOW CONCENTRATED THE PORTFOLIO IS (softmax temperature; below 1 spreads the weights out)
+     python pipeline.py --skip-train --beta 0.5 --out-dir outputs_beta05
+
+7) CHANGE THE TRAINING SETTINGS
+     python pipeline.py --preset full --seed 1                 different random seed
+     python pipeline.py --preset full --lr 1e-4                different learning rate
+     python pipeline.py --preset full --patience 8             wait longer before early stopping
+     python pipeline.py --preset quick --M 5 --epochs 20       bigger ensemble, more epochs
+
+8) CHANGE THE TEST PERIOD
+     python pipeline.py --preset full --test-start-date 2012-01-03   start testing on another date
+     python pipeline.py --preset full --test-start-date none         use a 60/40 train/test split instead
+
+9) USE YOUR OWN FOLDERS
+     python pipeline.py --preset full --data-dir data --model-dir my_model --out-dir my_results
+
+10) SEE EVERY OPTION
+     python pipeline.py --help
+
+
+MAIN OPTIONS
+  --preset quick|full      quick = small and fast, full = paper settings
+  --max-refits N           how many yearly refits to run
+  --M N                    models per ensemble          --epochs N     maximum training epochs
+  --stride N               days between training samples   --patience N  early-stopping patience
+  --lr X                   learning rate                --seed N       random seed
+  --beta X                 softmax temperature          --workers N    CPU processes
+  --skip-train             load the saved model instead of training
+  --test-start-date D      first test day (YYYY-MM-DD) or "none"
+  --data-dir / --model-dir / --out-dir    input data, trained model and results folders
+
+
+WHAT IT OUTPUTS (into the "outputs" folder, or the folder given with --out-dir)
+  weights_ours.csv, weights_mpt.csv               portfolio weights at each monthly rebalance
+  fig4_weights_ours.png, fig5_weights_mpt.png     charts of those weights
+  table4_backtest.csv                             results of our model vs the two benchmarks
+                                                  (gross and net of 10 bps trading costs)
+The trained model is saved in the "saved_model" folder (or the folder given with --model-dir).

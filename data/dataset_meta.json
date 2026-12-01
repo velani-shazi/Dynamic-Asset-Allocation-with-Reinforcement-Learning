@@ -1,0 +1,126 @@
+{
+  "date_range": [
+    "1993-03-08",
+    "2025-04-04"
+  ],
+  "n_rows": 8075,
+  "dims": {
+    "N": 2,
+    "K": 1,
+    "De": 8,
+    "Dg": 21,
+    "D": 37,
+    "Z": 40,
+    "He": 4,
+    "Hg": 32,
+    "L": 4,
+    "kappa": [
+      1,
+      1
+    ],
+    "trainable_params_per_member": 33244
+  },
+  "columns_in_u_order": [
+    "RUSSEL__price",
+    "RUSSEL__ret_1d",
+    "RUSSEL__ret_5d",
+    "RUSSEL__ret_21d",
+    "RUSSEL__macd_200_50",
+    "RUSSEL__macd_100_30",
+    "RUSSEL__macd_30_10",
+    "RUSSEL__var_21d",
+    "GSCI__price",
+    "GSCI__ret_1d",
+    "GSCI__ret_5d",
+    "GSCI__ret_21d",
+    "GSCI__macd_200_50",
+    "GSCI__macd_100_30",
+    "GSCI__macd_30_10",
+    "GSCI__var_21d",
+    "GLOBAL__vix_level",
+    "GLOBAL__vix_chg_1d",
+    "GLOBAL__vix_chg_5d",
+    "GLOBAL__vix_chg_21d",
+    "GLOBAL__dtb3_chg_1d",
+    "GLOBAL__dtb3_chg_5d",
+    "GLOBAL__dtb3_chg_21d",
+    "GLOBAL__t10y3m_chg_1d",
+    "GLOBAL__t10y3m_chg_5d",
+    "GLOBAL__t10y3m_chg_21d",
+    "GLOBAL__aaa10y_chg_1d",
+    "GLOBAL__aaa10y_chg_5d",
+    "GLOBAL__aaa10y_chg_21d",
+    "GLOBAL__wti_chg_1d",
+    "GLOBAL__wti_chg_5d",
+    "GLOBAL__wti_chg_21d",
+    "GLOBAL__nfci",
+    "GLOBAL__cpi_yoy",
+    "GLOBAL__unrate",
+    "GLOBAL__m2",
+    "GLOBAL__fedfunds"
+  ],
+  "assets": [
+    "RUSSEL",
+    "GSCI"
+  ],
+  "publication_lag_days": {
+    "NFCI": 5,
+    "CPI": 45,
+    "UNRATE": 38,
+    "M2": 60,
+    "FEDFUNDS": 32
+  },
+  "assumptions": {
+    "weekly_monthly": "5 and 21 trading days on the common asset calendar",
+    "macd": "(SMA_fast - SMA_slow) / SMA_slow for (200,50), (100,30), (30,10)",
+    "var_21d": "sample variance (ddof=1) of daily simple returns over 21 days",
+    "vix_wti": "relative change; WTI floored at oil_floor USD first",
+    "rates_spreads": "absolute change in percentage points",
+    "cpi": "year-over-year % change of CPIAUCSL",
+    "missing_vs_paper": "XAU, DJUSRE, WGBI, BAML not supplied"
+  },
+  "oil_floor": 5.0,
+  "calendar": "union",
+  "window": {
+    "start_date": "1993-03-08",
+    "end_date": "2025-04-04"
+  },
+  "drop_dates": [
+    "2012-10-08",
+    "2014-10-13"
+  ],
+  "filled_asset_dates": {
+    "RUSSEL": [
+      "2018-12-24",
+      "2018-12-27",
+      "2019-01-16",
+      "2019-01-28",
+      "2019-02-26",
+      "2019-03-04",
+      "2019-03-06",
+      "2019-03-21",
+      "2019-03-25",
+      "2019-03-27",
+      "2019-03-29",
+      "2019-04-09",
+      "2019-04-11",
+      "2019-04-17",
+      "2019-04-25",
+      "2019-04-30",
+      "2019-05-14",
+      "2019-05-21",
+      "2019-06-04",
+      "2019-06-14",
+      "2019-06-27",
+      "2019-07-01",
+      "2019-07-16",
+      "2019-08-13",
+      "2019-11-26",
+      "2020-05-26",
+      "2020-06-15",
+      "2021-06-17",
+      "2021-08-02"
+    ],
+    "GSCI": []
+  }
+}
