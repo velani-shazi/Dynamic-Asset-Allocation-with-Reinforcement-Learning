@@ -38,6 +38,8 @@ python pipeline.py --preset quick --max-refits 14 --M 1 --epochs 2
 - **`weights_mpt.csv`**: the same table for the MPT benchmark, which picks the portfolio with the highest risk-adjusted return (Sharpe ratio) based on all data available up to each date. Comparing it with the file above shows how differently the two approaches allocate.
 - **`fig4_weights_ours.png`**: a stacked bar chart of the model's weights over time. Each bar is one monthly rebalance, with RUSSEL in blue and GSCI in red. This corresponds to Figure 4 in the paper.
 - **`fig5_weights_mpt.png`**: the same chart for the MPT benchmark, corresponding to Figure 5 in the paper.
+### Handwritten Notes
+- **`Dynamic-Asset-Allocation-with-RL-Notes-compressed.pdf`**: Handwritten Notes detailing the understanding of the paper.
 ### Reference
  
 - **`ssrn-5185432.pdf`**: the research paper this project is based on, *Dynamic Asset Allocation with Reinforcement Learning* (Broda, De Nard and Walker, 2025). The paper covers four and six assets, while this project uses two.
